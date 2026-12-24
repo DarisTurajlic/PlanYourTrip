@@ -1,0 +1,149 @@
+erDiagram
+    direction LR
+
+    User ||--o{ RefreshToken : "has"
+    User ||--o{ PasswordResetToken : "requests"
+    User ||--o{ Trip : "plans"
+    User ||--o{ Review : "writes"
+    User |o--o{ AppSettings : "last changed by"
+    Country ||--o{ City : "contains"
+    City ||--o{ Attraction : "offers"
+    City ||--o{ Trip : "destination of"
+    AttractionCategory ||--o{ Attraction : "groups"
+    Attraction ||--o{ AttractionImage : "shown by"
+    Attraction ||--o{ AttractionOpeningHours : "open on"
+    Attraction ||--o{ AttractionClosure : "closed during"
+    Attraction ||--o{ Review : "rated by"
+    Attraction ||--o{ TripDayItem : "planned as"
+    Trip ||--|{ TripDay : "split into"
+    TripDay ||--o{ TripDayItem : "contains"
+
+    User {
+        int Id PK
+        string Firstname
+        string Lastname
+        string Email UK
+        string PasswordHash
+        string Address "nullable"
+        string City "nullable"
+        bool IsAdmin
+        bool IsEnabled
+        int TokenVersion
+    }
+    RefreshToken {
+        int Id PK
+        int UserId FK
+        string TokenHash
+        datetime ExpiresAtUtc
+        bool IsRevoked
+        datetime RevokedAtUtc "nullable"
+        string Fingerprint "nullable"
+    }
+    PasswordResetToken {
+        int Id PK
+        int UserId FK
+        string TokenHash
+        datetime ExpiresAtUtc
+        datetime UsedAtUtc "nullable"
+    }
+    AppSettings {
+        int Id PK
+        int ModifiedByUserId FK "nullable"
+        time DefaultDayStart
+        time DefaultDayEnd
+        int TravelBufferMinutes
+        int MaxTripDays
+        bool ReviewsRequireApproval
+    }
+    Country {
+        int Id PK
+        string Name UK
+        string IsoCode UK
+    }
+    City {
+        int Id PK
+        int CountryId FK
+        string Name
+        string Description
+        decimal Latitude
+        decimal Longitude
+        string ImageUrl "nullable"
+        bool IsEnabled
+    }
+    AttractionCategory {
+        int Id PK
+        string Name UK
+        string Icon
+        bool IsEnabled
+    }
+    Attraction {
+        int Id PK
+        int CityId FK
+        int CategoryId FK
+        string Name
+        string Description
+        string Address
+        decimal Latitude
+        decimal Longitude
+        int EstimatedVisitMinutes
+        bool IsAlwaysOpen
+        bool IsEnabled
+    }
+    AttractionImage {
+        int Id PK
+        int AttractionId FK
+        string ImageUrl
+        string Caption "nullable"
+        int SortOrder
+        bool IsCover
+    }
+    AttractionOpeningHours {
+        int Id PK
+        int AttractionId FK
+        int DayOfWeek
+        time OpensAt
+        time ClosesAt
+    }
+    AttractionClosure {
+        int Id PK
+        int AttractionId FK
+        date DateFrom
+        date DateTo
+        string Reason
+    }
+    Review {
+        int Id PK
+        int UserId FK
+        int AttractionId FK
+        int Rating "1-5"
+        string Comment
+        int Status "Pending, Approved, Rejected"
+        datetime ModeratedAtUtc "nullable"
+    }
+    Trip {
+        int Id PK
+        int UserId FK
+        int CityId FK
+        string Name
+        date StartDate
+        int DurationDays
+        int Status "Draft, Confirmed, Cancelled"
+        string Note "nullable"
+    }
+    TripDay {
+        int Id PK
+        int TripId FK
+        int DayNumber
+        date Date
+        time StartTime
+        time EndTime
+        string Note "nullable"
+    }
+    TripDayItem {
+        int Id PK
+        int TripDayId FK
+        int AttractionId FK
+        int SortOrder
+        int VisitMinutes
+        string Note "nullable"
+    }
