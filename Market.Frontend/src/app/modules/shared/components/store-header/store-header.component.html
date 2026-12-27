@@ -1,13 +1,19 @@
 <header class="store-header">
   <a routerLink="/" class="brand">
-    <mat-icon>storefront</mat-icon>
-    <span>FIT Market</span>
+    <mat-icon>travel_explore</mat-icon>
+    <span>{{ 'APP.NAME' | translate }}</span>
   </a>
 
   <nav class="store-nav">
-    <a mat-button class="nav-button" routerLink="/search" routerLinkActive="active">
-      <mat-icon>search</mat-icon>
-      <span class="nav-label">{{ 'PUBLIC.NAV.SEARCH_PRODUCTS' | translate }}</span>
+    <a
+      mat-button
+      class="nav-button"
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <mat-icon>home</mat-icon>
+      <span class="nav-label">{{ 'PUBLIC.NAV.HOME' | translate }}</span>
     </a>
 
     @if (currentUser.isAuthenticated()) {
@@ -27,6 +33,11 @@
             <mat-icon>admin_panel_settings</mat-icon>
             <span>{{ 'PUBLIC.NAV.ADMIN_PANEL' | translate }}</span>
           </a>
+        } @else {
+          <a mat-menu-item routerLink="/client">
+            <mat-icon>dashboard</mat-icon>
+            <span>{{ 'PUBLIC.NAV.MY_PAGE' | translate }}</span>
+          </a>
         }
         <mat-divider></mat-divider>
         <a mat-menu-item routerLink="/auth/logout">
@@ -35,6 +46,10 @@
         </a>
       </mat-menu>
     } @else {
+      <a mat-button class="nav-button" routerLink="/auth/register">
+        <mat-icon>person_add</mat-icon>
+        <span class="nav-label">{{ 'PUBLIC.NAV.REGISTER' | translate }}</span>
+      </a>
       <a mat-flat-button class="nav-button" routerLink="/auth/login">
         <mat-icon>login</mat-icon>
         <span class="nav-label">{{ 'PUBLIC.NAV.LOGIN' | translate }}</span>

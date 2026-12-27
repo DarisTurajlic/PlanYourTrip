@@ -63,6 +63,19 @@ $sidebar-width: 280px;
         border-radius: 50%;
       }
 
+      .app-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 1;
+        color: $background-card;
+        font-size: 20px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
       // User Info
       .user-info {
         display: flex;
@@ -128,18 +141,6 @@ $sidebar-width: 280px;
 
               &.admin {
                 background: rgba(239, 83, 80, 0.2);
-                color: #ffffff;
-                border: 1px solid rgba(255, 255, 255, 0.3);
-              }
-
-              &.manager {
-                background: rgba(255, 167, 38, 0.2);
-                color: #ffffff;
-                border: 1px solid rgba(255, 255, 255, 0.3);
-              }
-
-              &.employee {
-                background: rgba(102, 187, 106, 0.2);
                 color: #ffffff;
                 border: 1px solid rgba(255, 255, 255, 0.3);
               }

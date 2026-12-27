@@ -7,7 +7,7 @@ import { BasePagedQuery } from '../../core/models/paging/base-paged-query';
  * Query parameters for GET /Products
  * Corresponds to: ListProductsQuery.cs
  *
- * Anonimni korisnik i kupac dobijaju samo omogućene proizvode u omogućenim kategorijama;
+ * Posjetilac i obični korisnik dobijaju samo omogućene proizvode u omogućenim kategorijama;
  * admin vidi sve.
  */
 export class ListProductsRequest extends BasePagedQuery {
