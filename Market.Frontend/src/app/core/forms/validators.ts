@@ -34,21 +34,7 @@ export class AppValidators {
     return isAbsoluteHttpUrl(String(value)) ? null : { url: true };
   }
 
-  /**
-   * Apsolutni http(s) URL ili ruta aplikacije koja počinje sa "/" (npr. "/search?categoryId=2").
-   * "//nesto" nije ruta nego adresa drugog servera. Greška: { urlOrPath: true }
-   */
-  static httpUrlOrAppPath(control: AbstractControl): ValidationErrors | null {
-    const value = control.value;
-    if (isEmpty(value)) {
-      return null;
-    }
-    const text = String(value).trim();
-    const isAppPath = text.startsWith('/') && !text.startsWith('//') && !text.includes('\\');
-    return isAppPath || isAbsoluteHttpUrl(text) ? null : { urlOrPath: true };
-  }
-
-  /** Najviše `max` decimala (npr. kurs sa 6 decimala). Greška: { maxDecimals: { max } } */
+  /** Najviše `max` decimala (npr. cijena sa 2 decimale). Greška: { maxDecimals: { max } } */
   static maxDecimals(max: number): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       const value = control.value;

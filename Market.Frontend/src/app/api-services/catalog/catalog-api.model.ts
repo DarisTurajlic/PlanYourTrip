@@ -18,8 +18,6 @@ export interface GetCatalogHomeQueryDto {
   categories: GetCatalogHomeQueryDtoCategory[];
   /** najnoviji omogućeni proizvodi u omogućenim kategorijama */
   newestProducts: GetCatalogHomeQueryDtoProduct[];
-  /** aktivne promocije unutar perioda važenja, po sortOrder */
-  promotions: GetCatalogHomeQueryDtoPromotion[];
   stats: GetCatalogHomeQueryDtoStats;
 }
 
@@ -32,22 +30,12 @@ export interface GetCatalogHomeQueryDtoProduct {
   id: number;
   name: string;
   description: string | null;
-  /** cijena u KM (bazna valuta) */
+  /** cijena u KM */
   price: number;
   categoryId: number;
   categoryName: string;
   /** relativna putanja, npr. "/uploads/products/{guid}.webp" (prikaz: pipe apiUrl) ili null */
   imageUrl: string | null;
-}
-
-export interface GetCatalogHomeQueryDtoPromotion {
-  id: number;
-  title: string;
-  /** apsolutni http(s) URL slike */
-  imageUrl: string;
-  /** apsolutni http(s) URL ili ruta aplikacije ("/search?...") ili null */
-  targetUrl: string | null;
-  sortOrder: number;
 }
 
 export interface GetCatalogHomeQueryDtoStats {

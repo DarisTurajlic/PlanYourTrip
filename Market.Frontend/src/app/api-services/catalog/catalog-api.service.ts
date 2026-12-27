@@ -14,7 +14,7 @@ export class CatalogApiService {
 
   /**
    * GET /Catalog/home (anonimno)
-   * Podaci za javnu početnu stranicu: promocije, kategorije, najnoviji proizvodi, brojke.
+   * Podaci za javnu početnu stranicu: kategorije, najnoviji proizvodi, brojke.
    */
   getHome(request?: GetCatalogHomeRequest): Observable<GetCatalogHomeQueryDto> {
     const params = request ? buildHttpParams(request) : undefined;

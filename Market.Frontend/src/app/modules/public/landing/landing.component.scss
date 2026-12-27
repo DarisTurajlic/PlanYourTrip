@@ -250,15 +250,9 @@ $white: #ffffff;
     right: 80px;
     animation-delay: 1s;
   }
-
-  &.card-3 {
-    bottom: 80px;
-    left: 100px;
-    animation-delay: 2s;
-  }
 }
 
-// === KATALOG (promocije, kategorije, proizvodi sa /Catalog/home) ===
+// === KATALOG (kategorije, proizvodi sa /Catalog/home) ===
 .catalog-section {
   @include container;
   padding: 48px 20px 0;

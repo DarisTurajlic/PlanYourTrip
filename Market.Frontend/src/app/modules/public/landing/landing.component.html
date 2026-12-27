@@ -16,9 +16,9 @@
             {{ 'LANDING.BROWSE_PRODUCTS' | translate }}
           </a>
           @if (currentUser.isAuthenticated()) {
-            <a mat-stroked-button class="secondary-button" routerLink="/client/orders">
-              <mat-icon>receipt_long</mat-icon>
-              {{ 'PUBLIC.NAV.MY_ORDERS' | translate }}
+            <a mat-stroked-button class="secondary-button" routerLink="/client/profile">
+              <mat-icon>manage_accounts</mat-icon>
+              {{ 'PUBLIC.NAV.MY_PROFILE' | translate }}
             </a>
           } @else {
             <a mat-stroked-button class="secondary-button" routerLink="/auth/login">
@@ -36,10 +36,6 @@
         <div class="floating-card card-2">
           <mat-icon>category</mat-icon>
           <span>{{ 'LANDING.STATS_CATEGORIES' | translate: { count: home?.stats?.totalCategories ?? 0 } }}</span>
-        </div>
-        <div class="floating-card card-3">
-          <mat-icon>currency_exchange</mat-icon>
-          <span>{{ 'LANDING.STATS_CURRENCIES' | translate }}</span>
         </div>
       </div>
     </div>
@@ -60,13 +56,6 @@
       </button>
     </section>
   } @else if (home) {
-    <!-- Promocije (baneri) -->
-    @if (home.promotions.length > 0) {
-      <section class="catalog-section">
-        <app-promotions-carousel [promotions]="home.promotions" />
-      </section>
-    }
-
     <!-- Kategorije → pretraga filtrirana po kategoriji -->
     @if (home.categories.length > 0) {
       <section class="catalog-section">
