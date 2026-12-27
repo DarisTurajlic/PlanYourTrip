@@ -7,7 +7,7 @@ Starter je kompletna aplikacija na kojoj radite seminarski rad:
 | [`Market.Backend/`](Market.Backend/) | ASP.NET Core Web API, .NET 10, Clean Architecture, CQRS (MediatR), FluentValidation, EF Core (SQL Server), JWT + refresh tokeni |
 | [`Market.Frontend/`](Market.Frontend/) | Angular 21 (NgModules), Angular Material, ngx-translate (bosanski/engleski) |
 
-Starter sadrži i gotove primjere (korpa, checkout, narudžbe kupca, promocije, upload slike, konvertor valuta…). Ono što vašoj temi ne treba – obrišite. Kod iz startera se ne boduje; boduje se ono što sami napravite.
+Narudžbe, korpa, checkout, promocije, valute i omiljeni proizvodi iz startera su uklonjeni jer ih aplikacija za planiranje putovanja ne koristi. Proizvodi i njihove kategorije privremeno ostaju kao primjer. Kod iz startera se ne boduje; boduje se ono što sami napravite.
 
 ## Preduslovi
 
@@ -58,7 +58,7 @@ Ako HTTPS certifikat ne radi, pokrenite backend s profilom `http` i u `src/envir
 | `admin@market.local` | `Admin123!` | administrator (`/admin`) |
 | `manager@market.local` | `Manager123!` | menadžer |
 | `employee@market.local` | `Employee123!` | uposlenik |
-| `nina.bijedic@email.com`, `iris.memic@email.com`, `azra.smajic@email.com` | `Customer123!` | kupci, vlasnici demo narudžbi |
+| `nina.bijedic@email.com`, `iris.memic@email.com`, `azra.smajic@email.com` | `Customer123!` | obični korisnici |
 | `string` | `string` | za Swagger |
 | `test` | `test123` | za testove |
 
@@ -123,10 +123,10 @@ Integracijski testovi koriste in-memory bazu (okruženje `IntegrationTests`).
 
 | Dio | Rute | Ko |
 |---|---|---|
-| Landing (promocije, kategorije, najnoviji proizvodi), pretraga, korpa, checkout, konvertor valuta | `/`, `/search`, `/cart`, `/checkout`, `/converter` | svi (checkout traži prijavu) |
+| Landing (kategorije, najnoviji proizvodi), pretraga | `/`, `/search` | svi |
 | Registracija, zaboravljena lozinka, nova lozinka | `/auth/register`, `/auth/forgot-password`, `/auth/reset-password` | svi |
-| Moje narudžbe, moj profil | `/client`, `/client/orders`, `/client/orders/:id`, `/client/profile` | prijavljeni kupac |
-| Kategorije, proizvodi (slika, zalihe), promocije, narudžbe (pregled, promjena statusa, uređivanje stavki), kursna lista, moj profil (`/admin/profile`), prazna stranica za postavke aplikacije (`/admin/settings`) | `/admin/...` | administrator |
+| Početna za prijavljene, moj profil | `/client`, `/client/profile` | prijavljeni korisnik |
+| Kategorije, proizvodi (slika, zalihe), moj profil (`/admin/profile`), prazna stranica za postavke aplikacije (`/admin/settings`) | `/admin/...` | administrator |
 
 ### Primjeri formi
 
@@ -138,23 +138,11 @@ Svaki obrazac je urađen jednom, na mjestu gdje mu je prirodno (putanje su u `Ma
 | Forma u dijalogu | `admin/catalogs/product-categories/product-category-upsert` |
 | Async validator (jedinstven naziv, poziv API-ja) | `admin/catalogs/products/validators` |
 | Upload slike (provjera tipa i veličine, pregled, brisanje) | `admin/catalogs/products/product-image` |
-| Datepicker + cross-field validator (kraj poslije početka) | `admin/catalogs/promotions/promotion-upsert` |
-| Typed FormArray (master-detail) + upozorenje pri napuštanju nesnimljene forme | `admin/orders/order-edit` |
-| Autocomplete sa serverskom pretragom | `admin/orders/order-edit/product-autocomplete` |
-| Stepper (wizard) | `public/checkout` |
 | Cross-field validator za potvrdu lozinke | `auth/register`, `auth/reset-password`, `account/my-profile` |
 | Dvije nezavisne forme na jednoj stranici | `account/my-profile` |
 | Filteri sačuvani u URL-u + straničenje | `public/search-products` |
 | Greške s backenda po polju | `core/forms/server-errors.ts`, korišteno u svim formama |
 | Prevedene poruke validacije | `shared` komponenta `fit-field-error`, `core/forms/validation-messages.ts` |
-
-### Valute
-
-- Bazna valuta je KM (BAM). Kursna lista ima historiju: svaki kurs važi od `validFromUtc`, pa se iznos može preračunati po kursu na bilo koji datum. EUR je fiksno 1,95583.
-- Backend: `ICurrencyConverter.ConvertAsync(iznos, iz, u, naDan)` vraća preračunati iznos, primijenjeni kurs i datum kursa. Endpointi: `GET /Currencies`, `GET /Currencies/convert`, kursna lista za admina (`/Currencies/rates`).
-- Frontend: izbor valute u headeru, `money` pipe za prikaz cijena, stranica `/converter`, admin stranica „Kursna lista”.
-- Cijene u drugoj valuti su informativne: narudžbe u starteru se obračunavaju u KM. Plaćanje u drugoj valuti, kurs koji se pamti uz transakciju, povrat novca i promjena valute su dio vašeg rješenja.
-- Automatsko preuzimanje kurseva ECB-a (Frankfurter) je isključeno. Uključuje se sa `"ExchangeRates": { "Provider": "Frankfurter" }` u `appsettings.json` ili varijablom okruženja `ExchangeRates__Provider=Frankfurter`; ECB ne objavljuje RSD, pa se taj kurs unosi ručno.
 
 ### Nalog: registracija, zaboravljena lozinka, profil
 
@@ -162,7 +150,6 @@ Svaki obrazac je urađen jednom, na mjestu gdje mu je prirodno (putanje su u `Ma
 - Zaboravljena lozinka: `/auth/forgot-password` šalje jednokratni link koji važi 30 minuta (`/auth/reset-password?email=…&token=…`). Odgovor je uvijek isti, da se ne otkrije postoji li nalog. U bazi se čuva samo hash tokena.
 - U Development i Testing okruženju email se ne šalje nego ispisuje u konzolu backenda i u `Logs/app-*.log` (red počinje sa `[DEV EMAIL]`), pa link kopirate odatle. Za pravi pregled emailova pokrenite Mailpit ili Papercut i postavite `Email:Smtp:Host=localhost`, `Port=1025`, `EnableSsl=false`.
 - Moj profil (`/client/profile`, za admina `/admin/profile`): ime, prezime, adresa i grad (`GET/PUT /api/auth/me`) i promjena lozinke (`POST /api/auth/change-password`). Promjena ili reset lozinke odjavljuje sve ostale uređaje.
-- Adresa i grad iz profila se prikazuju uz narudžbu.
 
 ### Upload slika
 
@@ -178,9 +165,6 @@ Obrišite dio na oba kraja, pa napravite novu migraciju.
 
 | Dio | Backend | Frontend |
 |---|---|---|
-| Valute | `Modules/Finance`, `Entities/Finance`, `Configurations/Finance`, `CurrenciesController`, `CurrencyConverter`, `FrankfurterExchangeRateProvider`, registracije u DI, seed | `core/services/currency`, `api-services/currencies`, `public/converter`, `admin/finance`, izbor valute u headeru; `\| money` zamijenite sa `\| currency` |
-| Promocije | `Modules/Catalog/Promotions`, `PromotionEntity`, konfiguracija, `PromotionsController`, seed | `admin/catalogs/promotions`, `api-services/promotions`, `promotions-carousel` |
-| Korpa i checkout | – (koristi `POST /Orders`) | `core/services/cart`, `public/cart-page`, `public/checkout`, `cart-items`, ikona korpe u headeru |
 | Redis | `Abstractions/Caching`, `Infrastructure/Caching`, paket `Microsoft.Extensions.Caching.StackExchangeRedis` | – |
 
 Uz svaki obrisani entitet uklonite i njegov `DbSet` u `IAppDbContext`/`DatabaseContext`, rute, stavke menija i prevode (`bs.json` i `en.json`).
