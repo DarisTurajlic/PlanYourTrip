@@ -1,7 +1,6 @@
 {
   "APP": {
-    "TITLE": "Dobrodošli u našu aplikaciju",
-    "DESCRIPTION": "Ovo je primjer lokalizacije."
+    "NAME": "PlanYourTrip"
   },
   "AUTH": {
     "LOGIN": {
@@ -94,7 +93,9 @@
   },
   "PUBLIC": {
     "NAV": {
-      "SEARCH_PRODUCTS": "Pretraga proizvoda",
+      "HOME": "Početna",
+      "MY_PAGE": "Moja stranica",
+      "REGISTER": "Registracija",
       "MY_ACCOUNT": "Moj nalog",
       "LOGIN": "Prijava",
       "MY_PROFILE": "Moj profil",
@@ -103,11 +104,10 @@
     }
   },
   "LANDING": {
-    "HERO_TITLE": "Vaš online market",
-    "HERO_DESCRIPTION": "Pregledajte kategorije i ponudu proizvoda.",
-    "BROWSE_PRODUCTS": "Pregledaj proizvode",
-    "STATS_PRODUCTS": "{{count}} proizvoda",
-    "STATS_CATEGORIES": "{{count}} kategorija",
+    "HERO_TITLE": "Isplanirajte putovanje dan po dan",
+    "HERO_DESCRIPTION": "Odaberite grad, pronađite atrakcije i rasporedite ih po danima.",
+    "CARD_ATTRACTIONS": "Atrakcije u gradu",
+    "CARD_DAYS": "Plan po danima",
     "LOADING": "Učitavanje ponude...",
     "ERROR": "Ponuda trenutno nije dostupna.",
     "CATEGORIES_TITLE": "Kategorije",
@@ -115,9 +115,9 @@
     "NEWEST_SUBTITLE": "Pogledajte šta je novo u ponudi",
     "ALL_PRODUCTS": "Svi proizvodi",
     "NO_PRODUCTS": "Trenutno nema proizvoda u ponudi.",
-    "CTA_TITLE": "Imate nalog?",
-    "CTA_TEXT": "Prijavite se da biste pristupili svom profilu.",
-    "CTA_BUTTON": "Prijavite se"
+    "CTA_TITLE": "Nemate nalog?",
+    "CTA_TEXT": "Registrujte se i počnite planirati putovanja.",
+    "CTA_BUTTON": "Registrujte se"
   },
   "SEARCH": {
     "TITLE": "Pretraga proizvoda",
@@ -136,17 +136,14 @@
     "HOME": {
       "TITLE": "Dobrodošli",
       "LOGGED_IN_AS": "Prijavljeni ste kao {{email}}.",
-      "DESCRIPTION": "Pregledajte ponudu proizvoda ili uredite svoj profil.",
-      "SEARCH_PRODUCTS": "Pretraga proizvoda",
+      "DESCRIPTION": "Ovo je vaša stranica u PlanYourTrip-u. Ovdje možete urediti svoj profil.",
       "LOGOUT": "Odjava"
     }
   },
   "ADMIN_PANEL": {
     "TITLE": "Admin Panel",
     "ROLES": {
-      "ADMIN": "Administrator",
-      "MANAGER": "Menadžer",
-      "EMPLOYEE": "Zaposlenik"
+      "ADMIN": "Administrator"
     },
     "MENU": {
       "CATALOG": "KATALOG",
@@ -193,7 +190,7 @@
       "UPDATE": "Ažuriraj",
       "CREATE_TITLE": "Nova kategorija",
       "EDIT_TITLE": "Uredi kategoriju",
-      "IS_ENABLED": "Aktivna (vidljiva kupcima)"
+      "IS_ENABLED": "Aktivna (vidljiva korisnicima)"
     },
     "DIALOGS": {
       "DELETE_TITLE": "Brisanje Kategorije",
@@ -256,7 +253,7 @@
       "CANCEL": "Otkaži",
       "SAVE": "Sačuvaj",
       "UPDATE": "Ažuriraj",
-      "IS_ENABLED": "Aktivan (vidljiv kupcima)",
+      "IS_ENABLED": "Aktivan (vidljiv korisnicima)",
       "NAME_CHECKING": "Provjera naziva...",
       "NAME_TAKEN": "Proizvod sa ovim nazivom već postoji."
     },

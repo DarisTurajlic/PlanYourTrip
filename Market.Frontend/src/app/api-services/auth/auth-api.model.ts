@@ -65,7 +65,7 @@ export interface LogoutCommand {
 /**
  * Command for POST /api/auth/register (anonimno)
  * Corresponds to: RegisterCommand.cs
- * Novi korisnik je kupac (bez uloga). Greške po polju: email ("Email je već registrovan."), password, ...
+ * Novi nalog je uvijek obični korisnik. Greške po polju: email ("Email je već registrovan."), password, ...
  */
 export interface RegisterCommand {
   firstname: string;
@@ -117,8 +117,6 @@ export interface GetMeQueryDto {
   address: string | null;
   city: string | null;
   isAdmin: boolean;
-  isManager: boolean;
-  isEmployee: boolean;
 }
 
 /**

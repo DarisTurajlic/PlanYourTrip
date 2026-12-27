@@ -18,7 +18,7 @@ public sealed class RegisterCommandHandler(
         if (await ctx.Users.AnyAsync(u => u.Email.ToLower() == email, ct))
             throw new MarketConflictException("Email je već registrovan.");
 
-        // A new account is always a customer: roles cannot be chosen during registration.
+        // A new account is always a regular user: the administrator role cannot be chosen during registration.
         var user = new MarketUserEntity
         {
             Firstname = request.Firstname.Trim(),
@@ -27,8 +27,6 @@ public sealed class RegisterCommandHandler(
             Address = request.Address.TrimToNull(),
             City = request.City.TrimToNull(),
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true
         };
         user.PasswordHash = hasher.HashPassword(user, request.Password);

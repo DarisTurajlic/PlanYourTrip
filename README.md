@@ -1,6 +1,6 @@
-# Market – starter projekat za seminarski rad (RS1 2026/27)
+# PlanYourTrip – seminarski rad (RS1 2026/27)
 
-Starter je kompletna aplikacija na kojoj radite seminarski rad:
+Web aplikacija za planiranje turističkih putovanja. Napravljena je na osnovu starter projekta s predmeta, pa se folderi i projekti još zovu `Market.*`:
 
 | Folder | Sadržaj |
 |---|---|
@@ -35,7 +35,7 @@ U Visual Studiju: startup projekat `Market.API`, profil `https` (prvi u listi).
 
 - API: `https://localhost:7100` (i `http://localhost:5100`, koji preusmjerava na https)
 - Swagger: `https://localhost:7100/swagger`
-- Baza `Market2026` se pri pokretanju sama kreira i migrira, a demo podaci se upisuju u okruženjima `Development` i `Testing`.
+- Baza `PlanYourTrip` se pri pokretanju sama kreira i migrira, a demo podaci se upisuju u okruženjima `Development` i `Testing`.
 - Profil `https-testing` pokreće okruženje `Testing` (vidi „Okruženja”).
 
 ## Pokretanje frontenda
@@ -55,14 +55,13 @@ Ako HTTPS certifikat ne radi, pokrenite backend s profilom `http` i u `src/envir
 
 | Email | Lozinka | Uloga |
 |---|---|---|
-| `admin@market.local` | `Admin123!` | administrator (`/admin`) |
-| `manager@market.local` | `Manager123!` | menadžer |
-| `employee@market.local` | `Employee123!` | uposlenik |
-| `nina.bijedic@email.com`, `iris.memic@email.com`, `azra.smajic@email.com` | `Customer123!` | obični korisnici |
+| `admin@planyourtrip.local` | `Admin123!` | administrator (`/admin`) |
+| `user@planyourtrip.local` | `User123!` | obični korisnik (`/client`) |
+| `nina.bijedic@email.com`, `iris.memic@email.com`, `azra.smajic@email.com` | `User123!` | obični korisnici |
 | `string` | `string` | za Swagger |
 | `test` | `test123` | za testove |
 
-Administrator nakon prijave ide na `/admin`, svi ostali na `/client`. Novi kupac se može registrovati na `/auth/register` (odmah je prijavljen). Lozinka mora imati najmanje 8 znakova, bar jedno slovo i jednu cifru.
+Aplikacija ima dvije uloge: administrator i obični korisnik. Administrator nakon prijave ide na `/admin`, obični korisnik na `/client`. Novi korisnik se može registrovati na `/auth/register` (odmah je prijavljen). Lozinka mora imati najmanje 8 znakova, bar jedno slovo i jednu cifru.
 
 ## Okruženja (environments)
 
@@ -71,7 +70,7 @@ Administrator nakon prijave ide na `/admin`, svi ostali na `/client`. Novi kupac
 | Namjena | svakodnevni razvoj | lokalno, ponaša se kao produkcija | server |
 | Backend profil | `https` / `http` | `https-testing` | – |
 | Frontend | `npm start` | `npm run start:testing` | `npm run build` |
-| Baza | `Market2026` | `Market2026_Testing` | iz konfiguracije servera |
+| Baza | `PlanYourTrip` | `PlanYourTrip_Testing` | iz konfiguracije servera |
 | Demo podaci | da | da | ne |
 | Swagger | da | ne | ne |
 | Detalji greške (stack trace) u odgovoru | da | ne | ne |

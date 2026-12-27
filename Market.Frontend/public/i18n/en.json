@@ -1,7 +1,6 @@
 {
   "APP": {
-    "TITLE": "Welcome to our app",
-    "DESCRIPTION": "This is an example of localization."
+    "NAME": "PlanYourTrip"
   },
   "AUTH": {
     "LOGIN": {
@@ -94,7 +93,9 @@
   },
   "PUBLIC": {
     "NAV": {
-      "SEARCH_PRODUCTS": "Search products",
+      "HOME": "Home",
+      "MY_PAGE": "My page",
+      "REGISTER": "Register",
       "MY_ACCOUNT": "My account",
       "LOGIN": "Log in",
       "MY_PROFILE": "My profile",
@@ -103,11 +104,10 @@
     }
   },
   "LANDING": {
-    "HERO_TITLE": "Your online market",
-    "HERO_DESCRIPTION": "Browse our categories and products.",
-    "BROWSE_PRODUCTS": "Browse products",
-    "STATS_PRODUCTS": "{{count}} products",
-    "STATS_CATEGORIES": "{{count}} categories",
+    "HERO_TITLE": "Plan your trip day by day",
+    "HERO_DESCRIPTION": "Choose a city, find attractions and arrange them by day.",
+    "CARD_ATTRACTIONS": "City attractions",
+    "CARD_DAYS": "Day-by-day plan",
     "LOADING": "Loading products...",
     "ERROR": "The catalog is currently unavailable.",
     "CATEGORIES_TITLE": "Categories",
@@ -115,9 +115,9 @@
     "NEWEST_SUBTITLE": "See what is new in our store",
     "ALL_PRODUCTS": "All products",
     "NO_PRODUCTS": "There are no products at the moment.",
-    "CTA_TITLE": "Have an account?",
-    "CTA_TEXT": "Log in to access your profile.",
-    "CTA_BUTTON": "Log in"
+    "CTA_TITLE": "No account yet?",
+    "CTA_TEXT": "Register and start planning your trips.",
+    "CTA_BUTTON": "Register"
   },
   "SEARCH": {
     "TITLE": "Product search",
@@ -136,17 +136,14 @@
     "HOME": {
       "TITLE": "Welcome",
       "LOGGED_IN_AS": "You are logged in as {{email}}.",
-      "DESCRIPTION": "Browse our products or edit your profile.",
-      "SEARCH_PRODUCTS": "Search products",
+      "DESCRIPTION": "This is your page in PlanYourTrip. You can edit your profile here.",
       "LOGOUT": "Log out"
     }
   },
   "ADMIN_PANEL": {
     "TITLE": "Admin Panel",
     "ROLES": {
-      "ADMIN": "Administrator",
-      "MANAGER": "Manager",
-      "EMPLOYEE": "Employee"
+      "ADMIN": "Administrator"
     },
     "MENU": {
       "CATALOG": "CATALOG",
@@ -193,7 +190,7 @@
       "UPDATE": "Update",
       "CREATE_TITLE": "New category",
       "EDIT_TITLE": "Edit category",
-      "IS_ENABLED": "Active (visible to customers)"
+      "IS_ENABLED": "Active (visible to users)"
     },
     "DIALOGS": {
       "DELETE_TITLE": "Delete Category",
@@ -256,7 +253,7 @@
       "CANCEL": "Cancel",
       "SAVE": "Save",
       "UPDATE": "Update",
-      "IS_ENABLED": "Active (visible to customers)",
+      "IS_ENABLED": "Active (visible to users)",
       "NAME_CHECKING": "Checking name...",
       "NAME_TAKEN": "A product with this name already exists."
     },

@@ -39,8 +39,8 @@ public class AccountUnitTests
         var user = new MarketUserEntity
         {
             Firstname = "Test",
-            Lastname = "Kupac",
-            Email = "kupac@test.local",
+            Lastname = "Korisnik",
+            Email = "korisnik@test.local",
             IsEnabled = true
         };
         user.PasswordHash = _hasher.HashPassword(user, Password);
@@ -128,7 +128,5 @@ public class AccountUnitTests
         public string? Email => null;
         public bool IsAuthenticated => true;
         public bool IsAdmin => false;
-        public bool IsManager => false;
-        public bool IsEmployee => false;
     }
 }

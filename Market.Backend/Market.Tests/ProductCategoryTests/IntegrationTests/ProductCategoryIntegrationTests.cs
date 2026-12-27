@@ -59,11 +59,11 @@ public class ProductCategoryIntegrationTests
     {
         // Arrange
         var client = await _factory.GetAuthenticatedClientAsync(
-            CustomWebApplicationFactory<Program>.EmployeeEmail,
-            CustomWebApplicationFactory<Program>.EmployeePassword);
+            CustomWebApplicationFactory<Program>.UserEmail,
+            CustomWebApplicationFactory<Program>.UserPassword);
         var request = new
         {
-            Name = "Employee Category"
+            Name = "User Category"
         };
 
         // Act

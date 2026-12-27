@@ -140,7 +140,7 @@ public static class DependencyInjection
             services.AddStackExchangeRedisCache(options =>
             {
                 options.Configuration = redisConnectionString;
-                options.InstanceName = "Market:";
+                options.InstanceName = "PlanYourTrip:";
             });
         }
         else

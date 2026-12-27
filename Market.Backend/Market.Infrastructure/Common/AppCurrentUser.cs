@@ -17,6 +17,7 @@ public sealed class AppCurrentUser(IHttpContextAccessor httpContextAccessor)
             ? id
             : null;
 
+    // The token carries the short claim name "email"; JwtBearer maps it to ClaimTypes.Email
     public string? Email =>
         _user?.FindFirstValue(ClaimTypes.Email);
 
@@ -25,10 +26,4 @@ public sealed class AppCurrentUser(IHttpContextAccessor httpContextAccessor)
 
     public bool IsAdmin =>
         _user?.FindFirstValue("is_admin")?.Equals("true", StringComparison.OrdinalIgnoreCase) ?? false;
-
-    public bool IsManager =>
-        _user?.FindFirstValue("is_manager")?.Equals("true", StringComparison.OrdinalIgnoreCase) ?? false;
-
-    public bool IsEmployee =>
-        _user?.FindFirstValue("is_employee")?.Equals("true", StringComparison.OrdinalIgnoreCase) ?? false;
 }

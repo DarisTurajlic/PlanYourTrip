@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CurrentUserService } from '../../../../core/services/auth/current-user.service';
 
 /**
- * Zaglavlje: logo, pretraga i nalog.
+ * Zaglavlje: logo, početna i nalog (prijava/registracija ili meni prijavljenog korisnika).
  * Koriste ga PublicLayoutComponent (/, /search) i ClientLayoutComponent (/client/...).
  */
 @Component({

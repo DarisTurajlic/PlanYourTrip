@@ -151,6 +151,8 @@ $success-green: #4caf50;
   }
 
   .brand-name {
+    // own line-height: the inherited one cuts off the bottom of the letter "p"
+    line-height: 1.2;
     font-size: 36px;
     font-weight: 700;
     margin: 0 0 8px 0;
