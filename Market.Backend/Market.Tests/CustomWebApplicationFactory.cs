@@ -12,10 +12,10 @@ namespace Market.Tests;
 public class CustomWebApplicationFactory<TProgram> : WebApplicationFactory<Program>
 {
     // Seeded accounts (see DynamicDataSeeder)
-    public const string AdminEmail = "admin@market.local";
+    public const string AdminEmail = "admin@planyourtrip.local";
     public const string AdminPassword = "Admin123!";
-    public const string EmployeeEmail = "employee@market.local";
-    public const string EmployeePassword = "Employee123!";
+    public const string UserEmail = "user@planyourtrip.local";
+    public const string UserPassword = "User123!";
 
     /// <summary>
     /// JWT signing key used only by integration tests. appsettings.json has an empty key on purpose

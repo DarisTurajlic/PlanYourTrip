@@ -38,8 +38,8 @@ public sealed class EmailOptions
     public string? Password { get; init; }
 
     /// <summary>
-    /// Sender, e.g. "Market &lt;no-reply@market.local&gt;".
+    /// Sender, e.g. "PlanYourTrip &lt;no-reply@planyourtrip.local&gt;".
     /// </summary>
     [Required]
-    public string From { get; init; } = "Market <no-reply@market.local>";
+    public string From { get; init; } = "PlanYourTrip <no-reply@planyourtrip.local>";
 }

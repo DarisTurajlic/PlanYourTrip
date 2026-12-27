@@ -38,7 +38,7 @@ public class AccountIntegrationTests
     }
 
     /// <summary>
-    /// Registers a new customer with <see cref="Password"/> and returns its email and tokens.
+    /// Registers a new user with <see cref="Password"/> and returns its email and tokens.
     /// </summary>
     private async Task<(string Email, RegisterCommandDto Tokens)> RegisterAsync()
     {
@@ -66,7 +66,7 @@ public class AccountIntegrationTests
     }
 
     [Fact]
-    public async Task Post_Register_NewCustomer_Returns201WithTokens_AndIsLoggedIn()
+    public async Task Post_Register_NewUser_Returns201WithTokens_AndIsLoggedIn()
     {
         // Act
         var (email, tokens) = await RegisterAsync();
@@ -79,7 +79,7 @@ public class AccountIntegrationTests
         Assert.Equal(email, me!.Email);
         Assert.Equal("Titova 10", me.Address);
         Assert.Equal("Sarajevo", me.City);
-        Assert.False(me.IsAdmin || me.IsManager || me.IsEmployee); // a new account is a customer
+        Assert.False(me.IsAdmin); // a new account is always a regular user
     }
 
     [Fact]

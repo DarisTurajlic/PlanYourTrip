@@ -8,7 +8,7 @@ public sealed class ListProductsQueryHandler(IAppDbContext ctx, IAppCurrentUser 
     {
         var q = ctx.Products.AsNoTracking();
 
-        // Visitors and customers see only enabled products in enabled categories.
+        // Visitors and regular users see only enabled products in enabled categories.
         // The administrator sees everything (the admin product list also shows disabled products).
         if (!currentUser.IsAdmin)
         {

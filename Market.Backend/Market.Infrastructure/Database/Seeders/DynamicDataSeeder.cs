@@ -65,7 +65,7 @@ public static class DynamicDataSeeder
 
     /// <summary>
     /// Kreira demo korisnike ako ih još nema u bazi.
-    /// Uloge i IsEnabled se postavljaju eksplicitno (baza nema default vrijednosti za njih).
+    /// Uloge su administrator (IsAdmin = true) i obični korisnik (IsAdmin = false).
     /// </summary>
     private static async Task SeedUsersAsync(DatabaseContext context)
     {
@@ -77,44 +77,25 @@ public static class DynamicDataSeeder
         var admin = new MarketUserEntity
         {
             Firstname = "Admin",
-            Lastname = "Market",
-            Email = "admin@market.local",
+            Lastname = "PlanYourTrip",
+            Email = "admin@planyourtrip.local",
             PasswordHash = hasher.HashPassword(null!, "Admin123!"),
             Address = "Maršala Tita 1",
             City = "Sarajevo",
             IsAdmin = true,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
 
-        var manager = new MarketUserEntity
+        var user = new MarketUserEntity
         {
-            Firstname = "Manager",
-            Lastname = "Market",
-            Email = "manager@market.local",
-            PasswordHash = hasher.HashPassword(null!, "Manager123!"),
+            Firstname = "Korisnik",
+            Lastname = "PlanYourTrip",
+            Email = "user@planyourtrip.local",
+            PasswordHash = hasher.HashPassword(null!, "User123!"),
             Address = "Ferhadija 12",
             City = "Sarajevo",
             IsAdmin = false,
-            IsManager = true,
-            IsEmployee = false,
-            IsEnabled = true,
-            CreatedAtUtc = DateTime.UtcNow
-        };
-
-        var employee = new MarketUserEntity
-        {
-            Firstname = "Employee",
-            Lastname = "Market",
-            Email = "employee@market.local",
-            PasswordHash = hasher.HashPassword(null!, "Employee123!"),
-            Address = "Kralja Tvrtka 5",
-            City = "Zenica",
-            IsAdmin = false,
-            IsManager = false,
-            IsEmployee = true,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
@@ -128,8 +109,6 @@ public static class DynamicDataSeeder
             Address = "Zmaja od Bosne 8",
             City = "Sarajevo",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = true,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
@@ -143,67 +122,58 @@ public static class DynamicDataSeeder
             Address = "Titova 3",
             City = "Tuzla",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = true,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow
         };
 
-        // Demo customers (regular users without a role)
-        var customer1 = new MarketUserEntity
+        // More demo users (regular users)
+        var user1 = new MarketUserEntity
         {
             Firstname = "Nina",
             Lastname = "Bijedić",
             Email = "nina.bijedic@email.com",
-            PasswordHash = hasher.HashPassword(null!, "Customer123!"),
+            PasswordHash = hasher.HashPassword(null!, "User123!"),
             Address = "Bulevar Meše Selimovića 15",
             City = "Sarajevo",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow.AddDays(-30)
         };
 
-        var customer2 = new MarketUserEntity
+        var user2 = new MarketUserEntity
         {
             Firstname = "Iris",
             Lastname = "Memić",
             Email = "iris.memic@email.com",
-            PasswordHash = hasher.HashPassword(null!, "Customer123!"),
+            PasswordHash = hasher.HashPassword(null!, "User123!"),
             Address = "Kneza Domagoja 22",
             City = "Mostar",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow.AddDays(-25)
         };
 
-        var customer3 = new MarketUserEntity
+        var user3 = new MarketUserEntity
         {
             Firstname = "Azra",
             Lastname = "Smajić",
             Email = "azra.smajic@email.com",
-            PasswordHash = hasher.HashPassword(null!, "Customer123!"),
+            PasswordHash = hasher.HashPassword(null!, "User123!"),
             Address = "Trg slobode 4",
             City = "Tuzla",
             IsAdmin = false,
-            IsManager = false,
-            IsEmployee = false,
             IsEnabled = true,
             CreatedAtUtc = DateTime.UtcNow.AddDays(-20)
         };
 
         context.Users.AddRange(
             admin,
-            manager,
-            employee,
+            user,
             dummyForSwagger,
             dummyForTests,
-            customer1,
-            customer2,
-            customer3
+            user1,
+            user2,
+            user3
         );
 
         await context.SaveChangesAsync();

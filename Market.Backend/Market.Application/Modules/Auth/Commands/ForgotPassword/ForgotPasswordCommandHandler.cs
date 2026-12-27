@@ -60,7 +60,7 @@ public sealed class ForgotPasswordCommandHandler(
 
         try
         {
-            await emailSender.SendAsync(user.Email, "Market – promjena lozinke", BuildEmailBody(user.Firstname, link), ct);
+            await emailSender.SendAsync(user.Email, "PlanYourTrip – promjena lozinke", BuildEmailBody(user.Firstname, link), ct);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
@@ -96,7 +96,7 @@ public sealed class ForgotPasswordCommandHandler(
             <p><a href="{href}">{href}</a></p>
             <p>Link važi {TokenLifetime.TotalMinutes} minuta i može se iskoristiti samo jednom.
             Ako niste tražili promjenu lozinke, zanemarite ovaj email – Vaša lozinka ostaje ista.</p>
-            <p>Market</p>
+            <p>PlanYourTrip</p>
             """;
     }
 }
