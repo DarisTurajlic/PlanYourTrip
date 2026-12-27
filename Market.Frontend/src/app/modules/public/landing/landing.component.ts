@@ -10,7 +10,7 @@ import { getErrorMessage } from '../../../core/interceptors/error-logging-interc
  * Početna (landing) stranica javnog dijela aplikacije.
  * Ruta: '' unutar PublicLayoutComponent (vidi public-routing-module.ts).
  *
- * Podaci dolaze sa GET /Catalog/home (anonimno): promocije, kategorije, najnoviji proizvodi, brojke.
+ * Podaci dolaze sa GET /Catalog/home (anonimno): kategorije, najnoviji proizvodi, brojke.
  */
 @Component({
   selector: 'app-landing',

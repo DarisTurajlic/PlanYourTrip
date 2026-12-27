@@ -28,7 +28,6 @@ const DEFAULT_MESSAGES: Record<string, MessageFactory> = {
   // AppValidators (core/forms/validators.ts)
   integer: () => ({ key: 'VALIDATION.INTEGER' }),
   url: () => ({ key: 'VALIDATION.URL' }),
-  urlOrPath: () => ({ key: 'VALIDATION.URL_OR_PATH' }),
   maxDecimals: (e) => ({ key: 'VALIDATION.MAX_DECIMALS', params: { max: e.max } }),
   dateRange: () => ({ key: 'VALIDATION.DATE_RANGE' }),
   password: (e) => ({ key: 'VALIDATION.PASSWORD', params: { min: e.minLength } }),

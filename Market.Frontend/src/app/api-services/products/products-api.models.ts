@@ -24,7 +24,7 @@ export interface ListProductsQueryDto {
   id: number;
   name: string;
   description?: string | null;
-  /** cijena u KM (bazna valuta) */
+  /** cijena u KM */
   price: number;
   stockQuantity: number;
   categoryName: string;

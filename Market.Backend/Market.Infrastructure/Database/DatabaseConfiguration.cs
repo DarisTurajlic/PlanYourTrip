@@ -1,5 +1,4 @@
 ﻿using Market.Domain.Common;
-using Market.Infrastructure.Database.Seeders;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using System.Linq.Expressions;
 
@@ -62,8 +61,6 @@ public partial class DatabaseContext
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(DatabaseContext).Assembly);
 
         ApplyGlobalFielters(modelBuilder);
-
-        StaticDataSeeder.Seed(modelBuilder); // static data
     }
 
     private void ApplyGlobalFielters(ModelBuilder modelBuilder)

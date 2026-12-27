@@ -1,5 +1,5 @@
-// Zajednički izgled novih admin stranica (promocije, kursna lista, izmjena narudžbe).
-// Isti stil kao postojeće stranice (proizvodi, narudžbe), ali na jednom mjestu:
+// Zajednički izgled novih admin stranica.
+// Isti stil kao postojeće stranice (proizvodi, kategorije), ali na jednom mjestu:
 //   @use '../../admin-page';      .container { @include admin-page.container; }
 // Mixini (a ne gotove klase) → u CSS komponente ulazi samo ono što komponenta koristi.
 

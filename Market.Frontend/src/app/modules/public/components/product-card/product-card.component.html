@@ -14,17 +14,12 @@
     @if (product.description) {
       <p class="description">{{ product.description }}</p>
     }
-    <div class="price">{{ product.price | money }}</div>
+    <div class="price">{{ product.price | currency }}</div>
   </mat-card-content>
 
-  <mat-card-actions class="product-actions">
-    @if (outOfStock) {
+  @if (outOfStock) {
+    <mat-card-actions class="product-actions">
       <span class="out-of-stock">{{ 'PRODUCT_CARD.OUT_OF_STOCK' | translate }}</span>
-    } @else {
-      <button mat-flat-button type="button" (click)="addToCart()">
-        <mat-icon>add_shopping_cart</mat-icon>
-        {{ 'PRODUCT_CARD.ADD_TO_CART' | translate }}
-      </button>
-    }
-  </mat-card-actions>
+    </mat-card-actions>
+  }
 </mat-card>
